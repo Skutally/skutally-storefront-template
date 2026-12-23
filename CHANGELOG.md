@@ -55,6 +55,8 @@ one — version numbering restarts here.
   arrow keys now edit the line instead of leaving the old characters on screen.
 - `pnpm sync` follows a release tag that was published again, instead of
   refusing to fetch with a message that blamed the connection.
+- `pnpm quickstart` fills the storefront API address in for you, so a fresh
+  store reaches the credential check with nothing extra to type.
 - The card fields at checkout no longer show two stray vertical lines down
   their sides when the form takes keyboard focus.
 - The cart on a phone uses the same spacing as the product listing: the

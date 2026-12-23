@@ -50,7 +50,7 @@ const TEMPLATE_URL = "https://github.com/Skutally/skutally-storefront-template";
 // wrangler publishes by name, so it would replace whatever already answers to
 // it, including another store.
 const TEMPLATE_WORKER_NAME = "skutally-storefront";
-const DEFAULT_API_URL = "https://api.skutally.com/storefront";
+const DEFAULT_API_URL = "https://s1.skutally.com/storefront";
 const DEFAULT_API_VERSION = "v1";
 
 const LOGO_TYPES = [".svg", ".png", ".jpg", ".jpeg", ".webp"];
