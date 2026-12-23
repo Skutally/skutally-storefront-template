@@ -267,7 +267,9 @@ this template:   v1.1.0 ──── v1.2.0            (our releases)
 your repo:   production ── update/v1.2.0 ──PR──▶ production
 ```
 
-**Your branding is never touched** — a release does not change the values you committed in `app/brand.config.ts`. If a release does change a file you customized, the script lists the conflicts and how to resolve or back out. `pnpm sync --list` shows what you are behind without merging anything.
+**Your branding is never touched** — a release does not change the values you committed in `app/brand.config.ts`. If a release does change a file you customized, the script lists the conflicts and how to resolve or back out.
+
+You do not have to jump straight to the newest release. `pnpm sync --list` shows every release, marks the ones you already have and the one you are on. `pnpm sync --version v1.1.0` updates to exactly that release and no further — useful when you want to take updates one step at a time.
 
 ---
 
@@ -275,7 +277,7 @@ your repo:   production ── update/v1.2.0 ──PR──▶ production
 
 ```bash
 pnpm quickstart  # first-time setup: branch, branding, .env, start
-pnpm sync        # pull the latest released template update into an update branch
+pnpm sync        # pull a released template update into an update branch (--list, --version <tag>)
 pnpm dev         # dev server with HMR, port 5173
 pnpm build       # production build
 pnpm preview     # build, then serve it locally

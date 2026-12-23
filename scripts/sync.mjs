@@ -16,8 +16,8 @@
 // code you edited yourself, and the script lists them if they happen.
 //
 // Options:
-//   --version <tag>  merge this release instead of the newest one
-//   --list           show the releases you are behind, without merging
+//   --version <tag>  update to this release instead of the newest one
+//   --list           show every release and which ones you already have
 //   --help           show this help
 //
 // Uses Node built-ins only, so it never depends on your installed packages.
@@ -93,10 +93,10 @@ function linkHistories() {
   return "linked";
 }
 
-/** Released versions you do not have yet, oldest first. */
-function newReleases() {
+/** Every released version, oldest first, marked with whether you have it. */
+function releaseList() {
   const tags = git("tag", "--list", "v*", "--sort=version:refname").split("\n").filter(Boolean);
-  return tags.filter((tag) => !gitOk("merge-base", "--is-ancestor", tag, "HEAD"));
+  return tags.map((tag) => ({ tag, included: gitOk("merge-base", "--is-ancestor", tag, "HEAD") }));
 }
 
 function parseArgs(argv) {
@@ -138,18 +138,45 @@ function main() {
     );
   }
 
-  const releases = newReleases();
+  const releases = releaseList();
   if (releases.length === 0) {
-    ok("You are up to date: no new releases.");
+    ok("The template has no releases yet, so there is nothing to sync.");
+    return;
+  }
+  const current = releases.filter((r) => r.included).at(-1);
+  const fresh = releases.filter((r) => !r.included).map((r) => r.tag);
+
+  if (options.list) {
+    say("  Releases, oldest first:");
+    for (const r of releases) {
+      const state =
+        r.tag === current?.tag ? green("you are here") : r.included ? dim("you have this") : yellow("new");
+      say(`    ${bold(r.tag)}  ${state}`);
+    }
+    if (fresh.length) say(dim(`\n  Update to one of them with: pnpm sync --version <tag>`));
     return;
   }
 
-  say(`  New release${releases.length === 1 ? "" : "s"}: ${releases.join(", ")}`);
-  if (options.list) return;
-
-  const target = options.version ?? releases[releases.length - 1];
-  if (options.version && !releases.includes(target) && !gitOk("rev-parse", "--verify", "--quiet", `${target}^{commit}`)) {
-    fail(`No release named ${target}. New releases: ${releases.join(", ")}.`);
+  let target;
+  if (options.version) {
+    const named = releases.find((r) => r.tag === options.version);
+    if (named?.included) {
+      ok(`${named.tag} is already part of your store: nothing to merge.`);
+      if (fresh.length) say(`  Newer release${fresh.length === 1 ? "" : "s"}: ${fresh.join(", ")}`);
+      return;
+    }
+    if (!named && !gitOk("rev-parse", "--verify", "--quiet", `${options.version}^{commit}`)) {
+      fail(`No release named ${options.version}. Releases, oldest first: ${releases.map((r) => r.tag).join(", ")}.`);
+    }
+    if (!named) warn(`${options.version} is not a released version. Merging it anyway.`);
+    target = options.version;
+  } else {
+    if (fresh.length === 0) {
+      ok(`You are up to date: ${current.tag} is the newest release.`);
+      return;
+    }
+    say(`  New release${fresh.length === 1 ? "" : "s"}: ${fresh.join(", ")}`);
+    target = fresh[fresh.length - 1];
   }
 
   const source = git("branch", "--show-current");
