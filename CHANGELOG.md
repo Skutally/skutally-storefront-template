@@ -59,6 +59,8 @@ one — version numbering restarts here.
   store reaches the credential check with nothing extra to type.
 - The card fields at checkout no longer show two stray vertical lines down
   their sides when the form takes keyboard focus.
+- The store starts clean: it opts into React Router's next-version behavior
+  ahead of time, so startup no longer prints upgrade warnings.
 - The cart on a phone uses the same spacing as the product listing: the
   items sit on the same left line as the Shipping/Pickup box, with less dead
   air inside each row and between them.
