@@ -298,6 +298,7 @@ Port 5173 busy means a previous dev server is still running: `lsof -ti:5173 | xa
 | `invalid_signature` | Wrong signing secret, or a proxy rewrote the path. The path is part of what is signed |
 | `ip_not_allowed` | This storefront is on **Enforce** and this server is not on its list |
 | The store says "Your Company Name" | It is running unbranded. Run `pnpm quickstart`, then deploy again |
+| The store works but shows no products, or fewer than you expect | Normal on a new account: products appear here one by one as you publish them. In the backoffice, open a product and tick **Publish to skutally storefront**, or select several on the Products list and publish them in one bulk edit |
 | Payment links point nowhere | **Storefront URL** is blank on this storefront |
 | Products do not load once deployed | `SKUTALLY_REST_API_URL` is missing or wrong in the Cloudflare dashboard |
 | Works locally, not once deployed | A value is in `.env` but not in the Cloudflare dashboard |
