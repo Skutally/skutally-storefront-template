@@ -224,6 +224,11 @@ export function NorthAddCardSection({
           height: ${northFieldsFrameHeight(fieldsHeight)}px !important;
           margin-left: 6px;
           border: 0;
+          /* The browser's own focus ring around the iframe element paints as two
+             full-height lines: the iframe is taller than the box clipping it, so
+             the ring's top and bottom edges land in the clipped overflow. Focus
+             is already shown inside the hosted form, on the input itself. */
+          outline: none;
         }
         .north-add-card-frame { background: #1c1c1f; }
         .light .north-add-card-frame { background: #ebebef; }

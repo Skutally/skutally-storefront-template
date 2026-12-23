@@ -682,6 +682,11 @@ export function NorthCheckoutSection({
              re-introduces a half pixel the moment the leftover is odd. */
           margin-left: 6px;
           border: 0;
+          /* The browser's own focus ring around the iframe element paints as two
+             full-height lines: the iframe is taller than the box clipping it, so
+             the ring's top and bottom edges land in the clipped overflow. Focus
+             is already shown inside the hosted form, on the input itself. */
+          outline: none;
         }
         /* North's hosted form is themed DARK in North's Checkout Designer
            (Customization: background and card #1c1c1f, inputs #0b0b0d, border
