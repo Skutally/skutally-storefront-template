@@ -32,6 +32,13 @@ one — version numbering restarts here.
 - The walkthrough, with a screenshot of every screen, is in the Skutally
   documentation: **Documentation → API Docs → Storefront REST → Deployment**.
 
+**Keeping it up to date**
+
+- `pnpm sync` brings the newest release into your store. `pnpm sync --list`
+  shows every release, marks the ones you already have and the one you are on,
+  and `pnpm sync --version v1.1.0` updates to exactly that release and no
+  further — so you can take updates one step at a time.
+
 **Storefront**
 
 - Catalog with search, filters by make and model, and infinite scrolling that
@@ -44,6 +51,8 @@ one — version numbering restarts here.
 
 **Fixes in this release**
 
+- A typo in a `pnpm quickstart` answer can be corrected: backspace and the
+  arrow keys now edit the line instead of leaving the old characters on screen.
 - The cart on a phone uses the same spacing as the product listing: the
   items sit on the same left line as the Shipping/Pickup box, with less dead
   air inside each row and between them.
