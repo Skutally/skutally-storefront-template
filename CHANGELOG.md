@@ -53,6 +53,10 @@ one — version numbering restarts here.
 
 - A typo in a `pnpm quickstart` answer can be corrected: backspace and the
   arrow keys now edit the line instead of leaving the old characters on screen.
+- `pnpm sync` follows a release tag that was published again, instead of
+  refusing to fetch with a message that blamed the connection.
+- The card fields at checkout no longer show two stray vertical lines down
+  their sides when the form takes keyboard focus.
 - The cart on a phone uses the same spacing as the product listing: the
   items sit on the same left line as the Shipping/Pickup box, with less dead
   air inside each row and between them.
