@@ -58,9 +58,16 @@ function gitOk(...args) {
 function ensureUpstream() {
   const remotes = git("remote").split("\n");
   if (!remotes.includes("upstream")) git("remote", "add", "upstream", UPSTREAM_URL);
-  const fetched = spawnSync("git", ["fetch", "upstream", "--tags", "--quiet"], { cwd: ROOT, stdio: "ignore" });
+  // --force lets a release tag the template published again move to its new
+  // commit; without it the fetch refuses to touch the tag and nothing updates.
+  const fetched = spawnSync("git", ["fetch", "upstream", "--tags", "--force", "--quiet"], { cwd: ROOT, encoding: "utf8" });
   if (fetched.status !== 0) {
-    fail(`Could not fetch ${git("remote", "get-url", "upstream")}. Check your connection and that the template repository is reachable.`);
+    const lines = (fetched.stderr || "").split("\n").filter((l) => l.trim());
+    const detail = lines.find((l) => /fatal:|error:|rejected/.test(l))?.trim() ?? lines[0]?.trim();
+    fail(
+      `Could not fetch ${git("remote", "get-url", "upstream")}. Check your connection and that the template repository is reachable.` +
+        (detail ? `\n  git says: ${detail}` : ""),
+    );
   }
 }
 
