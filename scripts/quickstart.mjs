@@ -84,11 +84,21 @@ const fail = (message) => {
 // piped in all at once are not lost between questions. Hidden questions
 // mute the echo, so a secret never appears on screen.
 
-const input = createInterface({ input: process.stdin, terminal: process.stdin.isTTY });
+// The output stream is what lets readline redraw the line on edits, so
+// backspace and arrow keys work. The question is set as the readline prompt
+// (not written directly) so those redraws repaint it instead of erasing it.
+const input = createInterface({
+  input: process.stdin,
+  output: process.stdout,
+  terminal: process.stdin.isTTY,
+});
 input.setPrompt("");
 let muted = false;
 input._writeToOutput = (text) => {
   if (!muted) process.stdout.write(text);
+  // A redraw passes "prompt + typed text"; keep the prompt, hide the rest.
+  else if (input.getPrompt() && text.startsWith(input.getPrompt()))
+    process.stdout.write(input.getPrompt());
   else if (/[\r\n]/.test(text)) process.stdout.write("\n");
 };
 
@@ -114,10 +124,17 @@ async function readAnswer() {
 /** Ask a question. `fallback` is used when the answer is empty. */
 async function ask(question, { fallback = "", hidden = false } = {}) {
   const hint = fallback && !hidden ? dim(` [${fallback}]`) : "";
-  process.stdout.write(`  ${question}${hint}: `);
+  const prompt = `  ${question}${hint}: `;
+  if (process.stdin.isTTY) {
+    input.setPrompt(prompt);
+    input.prompt();
+  } else {
+    process.stdout.write(prompt);
+  }
   muted = hidden && process.stdin.isTTY;
   const answer = await readAnswer();
   muted = false;
+  input.setPrompt("");
   // A terminal echoes the Enter key; piped input does not, so end the line here.
   if (!process.stdin.isTTY) process.stdout.write("\n");
   if (answer === null) fail("Input ended before every question was answered.");
